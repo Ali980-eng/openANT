@@ -1,0 +1,44 @@
+A
+07200
+8
+11
+01
+A65
+MN
+Q
+9
+Hi
+a"b
+OK
+OK
+\
+warning: can't decrement the data pointer by one.
+warning: can't increment the value at the current memory cell above 255.
+warning: can't decrement the value at the current memory cell below zero.
+warning: value exceeds ocf::u8 range (0-255). Value will be truncated.
+255
+warning: can't pop, the stack is empty.
+warning: stack is empty.
+T
+F
+T
+F
+T
+F
+T
+T
+
+T
+B
+Y
+:
+a:b
+5
+4
+3
+2
+1
+JK
+ac
+warning: unknown label 'nowhere'.
+Y

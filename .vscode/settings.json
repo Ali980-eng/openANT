@@ -14,5 +14,6 @@
 
     // Editor settings
     "editor.tabSize": 4,
-    "editor.insertSpaces": true
+    "editor.insertSpaces": true,
+    "sarif-viewer.connectToGithubCodeScanning": "off"
 }

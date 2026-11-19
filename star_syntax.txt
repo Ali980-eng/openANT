@@ -1,0 +1,46 @@
+star syntax
+
+<< var or location or immediate value for output -> std::cout << thing;
+>> var or location or immediate value for input -> std::cin >> thing;
+?(condition) {instruction} equal to if -> if(condition) {instruction}
+@(name) {data} equal to object -> typedef struct name { data }
+#<path> equal to include -> #include <path>
+#"path" equal to include -> #include "path"
+!(condition) {commands} for loops -> while(condition) {commands}
+j label for jump -> goto label
+b name for Boolean -> bool name
+t name for ternary -> ternary name
+c name for char -> char name
+s name for short -> short name
+i name for int -> int name
+l name for long -> long name
+th for this -> this.object
+F name for false
+T name for true
+p(name) {instruction} for procured -> void name(void) {instruction}
+var or location or immediate value == var or location or immediate value is equal
+var or location or immediate value != var or location or immediate value is not equal
+var or location or immediate value * var or location or immediate value product
+var or location or immediate value + var or location or immediate value sum
+var or location or immediate value - var or location or immediate value sub
+var or location or immediate value / var or location or immediate value divide
+var or location += var or location or immediate value
+var or location -= var or location or immediate value
+var or location *= var or location or immediate value
+var or location /= var or location or immediate value
+var or location = var or location or immediate value equal
+var or location or immediate value | var or location or immediate value or operator
+var or location or immediate value & var or location or immediate value and operator
+var or location |= var or location or immediate value or equal operator
+var or location &= var or location or immediate value and equal operator
+! var or location or immediate value not operator
+a name for auto allocate for arrays and strings
+str name = "value" for strings
+char name = 'v' for char
+#[name] call procured -> name()
+$comment for one line comment
+$comment$ for multiline comments
+m: for main -> int main() {}
+r for return
+e(string, error Type) for err
+w(string, warning Type) for warning
