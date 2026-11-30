@@ -268,11 +268,11 @@ void antlang_run_line(const ocf::str& command)
         case '%':
             std::cout
             << "data segment size: "
-            << ant::ds.size() << newl
+            << ant::ds.size() << char_new_line
             << "stack segment size: "
-            << ant::ss.size() << newl
+            << ant::ss.size() << char_new_line
             << "current pointer position: "
-            << ant::ptr << newl;
+            << ant::ptr << char_new_line;
             break;
         case '$': // comment, syntax: $comment$
             i = ant::skip_literal(command, i);
@@ -479,13 +479,13 @@ main_command
                 ant::ds.clear();
                 ant::ss = std::stack<ocf::u8>();
                 ant::ptr = 0; // Reset pointer position
-                jump(clear_label);
+                goto clear_label;
             }
             if(command == "exit") return 0;
             if(command == "ccc") // clear command counter
             {
                 ant::command_counter = 0;
-                jump(ccc_label);
+                goto ccc_label;
             }
             ant::command_history.push_back(command);
             ant::register_label(command, ant::command_history.size() - 1);

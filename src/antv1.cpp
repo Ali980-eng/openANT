@@ -34,7 +34,7 @@ namespace ant
 
 
 void antlang_execute_command(const ocf::str& command) {
-    for(iter_less(i, command.length())) {
+    for(iterate_less(i, command.length())) {
         // Ensure memory is allocated for current pointer position
         ant::ensure_memory_capacity(ant::ptr);
         if(command[i] == '<' && ant::ptr == 0) {
@@ -116,11 +116,11 @@ void antlang_execute_command(const ocf::str& command) {
             } else if(command[i] == '%') {
                 std::cout
                 << "data segment size: "
-                << ant::ds.size() << newl
+                << ant::ds.size() << char_new_line
                 << "stack segment size: "
-                << ant::ss.size() << newl
+                << ant::ss.size() << char_new_line
                 << "current pointer position: "
-                << ant::ptr << newl;
+                << ant::ptr << char_new_line;
             } else if(command[i] == '$') { // comment, syntax: $comment$
                 i++;
                 while(i < command.length() && command[i] != '$') i++;
@@ -278,13 +278,13 @@ main_command
             {
                 ant::ds.clear();
                 ant::ptr = 0; // Reset pointer position
-                jump(clear_label);
+                goto clear_label;
             }
             if(command == "exit") return 0;
             if(command == "ccc") // clear command counter
             {
                 ant::command_counter = 0;
-                jump(ccc_label);
+                goto ccc_label;
             }
             antlang_execute_command(command);
         clear_label:
