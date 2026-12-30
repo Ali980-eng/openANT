@@ -1,0 +1,14 @@
+$ ANT v3 labels, conditionals, jumps, and a loop. $
+R1=3
+count:
+@println(R1)
+R1-=1
+? R1>0 ~ (count)
+
+$ A brace loop selects a label based on its condition. $
+R1=2
+again:
+R1-=1
+{R1>0 ~ again : done}
+done:
+@println("finished")

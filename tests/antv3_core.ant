@@ -1,0 +1,88 @@
+$ ANT v3 regression tests. Output is compared line-by-line with antv3_core.expected. $
+
+$ Register widths wrap on assignment. $
+R1=260
+@println(R1)
+R9=65537
+@println(R9)
+R17=4294967297
+@println(R17)
+
+$ Arithmetic precedence, right-associative power, and bitwise operators. $
+R1=5+3*2
+@println(R1)
+R9=2^3^2
+@println(R9)
+R3=5`3
+@println(R3)
+R4=~0
+@println(R4)
+R4~=1
+@println(R4)
+R5=8<<2
+@println(R5)
+R6=12/3
+@println(R6)
+R7=10%3
+@println(R7)
+
+$ Register bit reads/writes. $
+R8=0
+R8.3=1
+@println(R8)
+@println(R8.3)
+
+$ Byte memory and bit access. $
+[10]=65
+[10].1=1
+@println([10])
+
+$ Numeric and string entries in containers are packed consecutively. $
+[20]={1,2,"XY",5}
+@println([20])
+@println([21])
+@println([22])
+@println([23])
+@println([24])
+[30]="A\nB"
+@println([30])
+@println([31])
+@println([32])
+
+$ Index registers hold byte addresses. $
+I1=30
+@println([I1])
+I1+=1
+@println([I1])
+I1+=1
+@println([I1])
+
+$ Nested conditions, escaped text, and false conditions without an else. $
+? R1==11 ~ ? R9==512 ~ @println("nested-pass") : @println("nested-fail") : @println("outer-fail")
+? R1==0 ~ @println("outer-pass") : ? R1==11 ~ @println("nested-else-pass") : @println("nested-else-fail")
+? R1==0 ~ @println("must-not-print")
+@println("quote: \"ANT\"")
+@println("comment chars: ; and $ stay in strings")
+
+$ Forward jump and conditional backward jump. $
+@jump_if(R1==11,forward)
+@println("must-not-print")
+forward:
+@println("forward-pass")
+R9=3
+count:
+@println(R9)
+R9-=1
+? R9>0 ~ (count)
+
+$ Curly loop condition jumps to one of two labels. $
+R9=2
+repeat:
+R9-=1
+{R9>0 ~ repeat : finished}
+finished:
+@println("loop-pass")
+
+$ Both line and paired-dollar comments leave executable source intact. $
+@println("comments-pass") ; ignored line tail
+@println("dollar-pass") $ ignored comment $

@@ -10,8 +10,8 @@
             "intelliSenseMode": "windows-gcc-x64",
 
             "includePath": [
-                "C:/Users/User/OneDrive/Documents/GitHub/openCF/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/openETL/include",
+                "C:/GitHub/openCF/include",
+                "C:/GitHub/openETL/include",
                 "C:/msys64/ucrt64/include"
             ],
 
@@ -32,8 +32,8 @@
             "intelliSenseMode": "windows-gcc-x64",
 
             "includePath": [
-                "C:/Users/User/OneDrive/Documents/GitHub/openCF/include",
-                "C:/Users/User/OneDrive/Documents/GitHub/openETL/include",
+                "C:/GitHub/openCF/include",
+                "C:/GitHub/openETL/include",
                 "C:/msys64/ucrt64/include",
                 "C:/msys64/ucrt64/include/c++/15.2.0"
             ],

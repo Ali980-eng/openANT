@@ -268,11 +268,11 @@ void antlang_run_line(const ocf::str& command)
         case '%':
             std::cout
             << "data segment size: "
-            << ant::ds.size() << char_new_line
+            << ant::ds.size() << newLine
             << "stack segment size: "
-            << ant::ss.size() << char_new_line
+            << ant::ss.size() << newLine
             << "current pointer position: "
-            << ant::ptr << char_new_line;
+            << ant::ptr << newLine;
             break;
         case '$': // comment, syntax: $comment$
             i = ant::skip_literal(command, i);

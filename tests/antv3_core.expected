@@ -1,0 +1,36 @@
+4
+1
+1
+11
+512
+6
+255
+254
+32
+4
+1
+8
+1
+67
+1
+2
+88
+89
+5
+65
+10
+66
+65
+10
+66
+nested-pass
+nested-else-pass
+quote: "ANT"
+comment chars: ; and $ stay in strings
+forward-pass
+3
+2
+1
+loop-pass
+comments-pass
+dollar-pass

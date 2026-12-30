@@ -1,0 +1,15 @@
+$ ANT v3 arithmetic and register widths. $
+R1=40
+R2=2
+R3=R1+R2
+R4=R3*3
+@println(R4)
+
+$ Exponentiation is right-associative: 2^(3^2) = 512. $
+R9=2^3^2
+@println(R9)
+
+$ R1-R8 are unsigned 8-bit registers and wrap on write. $
+R1=255
+R1+=1
+@println(R1)

@@ -11,22 +11,30 @@ from a file.
 - MinGW-w64 g++ and GNU Make (the commands below use `mingw32-make`).
 - The `openCF` headers; `antv2` also uses the `openETL` headers.
 
-The current `Makefile` contains machine-specific include paths. If your
-repositories are in different locations, update the `-I` paths in the
-Makefile before building.
+The `Makefile` defaults to the include folders configured in `.vscode`:
+`C:/GitHub/openCF/include` and `C:/GitHub/openETL/include`. Override these
+paths if the repositories are located elsewhere.
 
 ## Build
 
 Run these commands from the repository root:
 
 ```powershell
-mingw32-make compile-std  # Build antv2
 mingw32-make compile-v1   # Build antv1
-mingw32-make compile-all  # Build both versions
+mingw32-make compile-v2   # Build antv2
+mingw32-make compile-v3   # Build antv3
+mingw32-make compile-std  # Backward-compatible alias for antv2
+mingw32-make compile-all  # Build all versions
 ```
 
 The executables are written under `bin`. On Windows, MinGW may append `.exe`
-to their names.
+to their names. Only v2 requires the openETL include directory.
+
+To use different local library paths, override the include variables:
+
+```powershell
+mingw32-make compile-all OPENCF_INCLUDE=C:/path/to/openCF/include OPENETL_INCLUDE=C:/path/to/openETL/include
+```
 
 ## Run
 
@@ -35,6 +43,19 @@ Start the interactive interpreter:
 ```powershell
 .\bin\antv2.exe
 ```
+
+The `ant.ps1` launcher builds the selected version and starts either its
+interactive prompt or a source file:
+
+```powershell
+.\ant.ps1 -v1 -file .\example\hello_world.ant
+.\ant.ps1 -v2 -file .\features.ant
+.\ant.ps1 -v3 -file .\example\antv3_control_flow.ant
+.\ant.ps1 -v3
+```
+
+GNU Make and the required include directories must be available to the
+launcher. Version flags are mutually exclusive.
 
 Run a source file:
 
@@ -72,9 +93,62 @@ Conditions can compare the current cell with a number using `==`, `=`, `!=`,
 `<`, `>`, `<=`, or `>=`. An empty condition means nonzero; `!` means zero.
 Prefix a condition with `s` to test the stack top.
 
+## ANT v3
+
+ANT v3 is a separate register-and-memory interpreter. Build it with MinGW-w64
+and the openCF include directory (adjust the include path if openCF is located
+elsewhere):
+
+```powershell
+g++ -std=c++20 -IC:/GitHub/openCF/include src/antv3.cpp -o bin/antv3.exe
+```
+
+Run a source file or start the interactive prompt:
+
+```powershell
+.\bin\antv3.exe --run .\example\antv3_control_flow.ant
+.\bin\antv3.exe --cli
+```
+
+### Registers, memory, and expressions
+
+- `R1`-`R8` are unsigned 8-bit registers; `R9`-`R16` are 16-bit,
+  `R17`-`R32` are 32-bit, and `R33`-`R64` are 64-bit. Register writes keep
+  the low bits that fit the register width.
+- `I1`-`I8` hold byte addresses. Memory is byte-addressed, grows on access,
+  and is limited to 1 MiB. For example, `[I1]` reads memory at the address
+  stored in `I1`.
+- Assignments support `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `&=`, `|=`, `` `=``,
+  `^=`, `~=`, `<<=`, and `>>=`. `R1.0` and `[0].7` read or write individual
+  bits. Writes to memory keep the low byte.
+- Expressions support integer literals (decimal and `0x` hexadecimal),
+  character literals, registers, memory reads, parentheses, arithmetic,
+  comparisons, logical and bitwise operators, and shifts. `^` is
+  right-associative exponentiation; backtick is bitwise XOR.
+- A string assignment such as `[100]="ANT"` stores consecutive bytes without
+  a terminating zero. Array literals pack numbers and quoted strings in
+  order: `[110]={65,"BC",68}`.
+
+### Control flow and calls
+
+Labels are case-insensitive identifiers followed by `:`. `? condition ~
+statement : statement` selects one inline statement; the else branch is
+optional. `(label)` jumps to a label. Brace loops use
+`{condition ~ label : label}`. Calls include `@print`, `@println`, `@input`,
+`@clear`, `@exit`, and the label-jump helpers `@jump`, `@jump_if`,
+`@jump_else_if`, `@jump_else`, `@jump_if_else`, and `@loop`.
+
+Comments are `;` to end-of-line, `;* ... *;` blocks, and paired `$...$`
+comments. See the [ANT v3 examples](./example) and
+[regression tests](./tests/antv3_core.ant).
+
+The current interpreter does not yet implement procedure declarations,
+typed local variables, hashing via `#`, or the comma bit-instruction syntax
+listed in the initial language sketch.
+
 ## Tests
 
-Build v2, then run the feature tests:
+Build v2, then run the v2 feature tests:
 
 ```powershell
 mingw32-make compile-std
@@ -83,6 +157,13 @@ mingw32-make compile-std
 
 The test runner compares the interpreter output for `features.ant` with
 `features.expected`.
+
+Build v3, then run its regression suite:
+
+```powershell
+mingw32-make compile-v3
+.\tests\run_antv3_tests.ps1 -Ant .\bin\antv3.exe
+```
 
 ## Clean build outputs
 

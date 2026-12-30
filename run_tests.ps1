@@ -1,5 +1,5 @@
 # Usage:  .\tests\run_tests.ps1 [-Ant .\bin\ant.exe]
-param([string]$Ant = ".\bin\ant.exe")
+param([string]$Ant = ".\bin\antv2.exe")
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 

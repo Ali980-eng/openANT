@@ -1,0 +1,19 @@
+$ ANT v3 byte-addressed memory, index registers, bits, and containers. $
+[100]="ANT"
+@println([100])
+@println([101])
+@println([102])
+
+[110]={65,66,"CD",69}
+@println([110])
+@println([113])
+@println([114])
+
+I1=110
+@println([I1])
+I1+=1
+@println([I1])
+
+[120]=0
+[120].7=1
+@println([120])

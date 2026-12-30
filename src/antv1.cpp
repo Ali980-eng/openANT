@@ -116,11 +116,11 @@ void antlang_execute_command(const ocf::str& command) {
             } else if(command[i] == '%') {
                 std::cout
                 << "data segment size: "
-                << ant::ds.size() << char_new_line
+                << ant::ds.size() << newLine
                 << "stack segment size: "
-                << ant::ss.size() << char_new_line
+                << ant::ss.size() << newLine
                 << "current pointer position: "
-                << ant::ptr << char_new_line;
+                << ant::ptr << newLine;
             } else if(command[i] == '$') { // comment, syntax: $comment$
                 i++;
                 while(i < command.length() && command[i] != '$') i++;
